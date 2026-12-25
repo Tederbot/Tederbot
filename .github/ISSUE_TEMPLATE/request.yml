@@ -1,0 +1,67 @@
+name: Task / PR Dispatch Request
+description: Submit a scoped coding task for Tederbot to fork, implement, and open a pull request.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public repositories only. Every request is reviewed and manually dispatched by `@Tederby` before `Tederbot` opens any branch or pull request.
+
+  - type: input
+    id: target_repo
+    attributes:
+      label: Target Repository
+      description: Public GitHub repository slug or URL where the pull request should be opened.
+      placeholder: owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: base_branch
+    attributes:
+      label: Base Branch
+      description: Target branch for the pull request (defaults to the repository's default branch if left blank).
+      placeholder: main
+    validations:
+      required: false
+
+  - type: textarea
+    id: task
+    attributes:
+      label: Task Specification
+      description: Describe the exact change, bug fix, or refactor you want implemented. Keep the scope concrete.
+      placeholder: |
+        - What needs to change
+        - Expected behavior / acceptance criteria
+        - Relevant files or modules (if known)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pr_type
+    attributes:
+      label: Pull Request Type
+      options:
+        - Normal PR
+        - Draft PR
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints / Verification Notes
+      description: Optional test commands, style conventions, or areas that should not be modified.
+      placeholder: e.g. Run `npm test`, avoid touching database migrations.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Preflight Confirmation
+      options:
+        - label: Target repository is public and accepts pull requests from forks.
+          required: true

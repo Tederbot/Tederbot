@@ -19,6 +19,10 @@
 <br />
 
 <p align="center">
+  <a href="https://github.com/Tederbot/Tederbot/issues/new?template=request.yml"><strong>Open a Task / PR Dispatch Request →</strong></a>
+</p>
+
+<p align="center">
   <sub>
     Maintained by <a href="https://github.com/Tederby">@Tederby</a> ·
     All changes land via pull request ·

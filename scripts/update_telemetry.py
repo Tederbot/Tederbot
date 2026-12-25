@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Fetch public GitHub telemetry for Tederbot, generate SVG cards, and update README.md."""
+"""Fetch public GitHub telemetry for Tederbot and generate dark/light SVG cards."""
 
 from __future__ import annotations
 
 import html
 import json
 import os
-import re
 import sys
 import urllib.error
 import urllib.parse
@@ -16,9 +15,7 @@ from pathlib import Path
 
 API_BASE = "https://api.github.com"
 WIB = timezone(timedelta(hours=7))
-START_MARKER = "<!-- BOT-TELEMETRY:START -->"
-END_MARKER = "<!-- BOT-TELEMETRY:END -->"
-USER_AGENT = "Tederbot-Telemetry-Sync/2.0 (+https://github.com/Tederbot/Tederbot)"
+USER_AGENT = "Tederbot-Telemetry-Sync/2.1 (+https://github.com/Tederbot/Tederbot)"
 
 
 def github_get(path: str, token: str | None) -> dict | list:
@@ -47,14 +44,9 @@ def parse_iso_wib(iso_str: str) -> datetime:
     return dt.astimezone(WIB)
 
 
-def escape_md(text: str) -> str:
-    """Escape pipe characters and collapse newlines for Markdown tables."""
-    return " ".join(text.replace("|", "\\|").splitlines()).strip()
-
-
-def truncate(text: str, max_len: int = 62) -> str:
-    text = escape_md(text)
-    return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
+def truncate(text: str, max_len: int = 72) -> str:
+    clean = " ".join(text.splitlines()).strip()
+    return clean if len(clean) <= max_len else clean[: max_len - 1].rstrip() + "…"
 
 
 def fetch_all_prs(username: str, token: str | None) -> tuple[int, list[dict]]:
@@ -81,22 +73,22 @@ def fetch_all_prs(username: str, token: str | None) -> tuple[int, list[dict]]:
     return total_count, items
 
 
-def format_event_row(event: dict) -> str:
-    """Format a public GitHub event into a compact Markdown table row."""
+def build_event_entry(event: dict) -> dict[str, str]:
+    """Convert a public GitHub event into a normalized activity entry."""
     etype = event.get("type", "Event").replace("Event", "")
     repo = event.get("repo", {}).get("name", "unknown/repo")
-    created_wib = parse_iso_wib(event["created_at"]).strftime("%Y-%m-%d %H:%M WIB")
+    created_wib = parse_iso_wib(event["created_at"]).strftime("%b %d · %H:%M WIB")
     payload = event.get("payload", {})
 
     detail = etype
     if etype == "Push":
         commits = len(payload.get("commits", []))
         branch = str(payload.get("ref", "")).replace("refs/heads/", "")
-        detail = f"Pushed {commits} commit(s) to `{branch}`" if commits else f"Pushed to `{branch}`"
+        detail = f"Pushed {commits} commit(s) to {branch}" if commits else f"Pushed to {branch}"
     elif etype == "Create":
         ref_type = payload.get("ref_type", "ref")
         ref = payload.get("ref") or repo
-        detail = f"Created {ref_type} `{ref}`"
+        detail = f"Created {ref_type} {ref}"
     elif etype == "Fork":
         detail = "Forked repository"
     elif etype == "Watch":
@@ -113,8 +105,12 @@ def format_event_row(event: dict) -> str:
         num = payload.get("pull_request", {}).get("number", "")
         detail = f"PR #{num} {action}"
 
-    repo_link = f"[{repo}](https://github.com/{repo})"
-    return f"| `{etype}` | {repo_link} | {truncate(detail)} | `{created_wib}` |"
+    return {
+        "kind": etype,
+        "target": repo,
+        "summary": truncate(detail),
+        "time": created_wib,
+    }
 
 
 def render_banner_svg(theme: str, created_label: str) -> str:
@@ -309,7 +305,90 @@ def render_telemetry_svg(
   <line x1="24" y1="154" x2="876" y2="154" stroke="{border}"/>
   <circle cx="32" cy="174" r="3.5" fill="{accent}"/>
   <text x="44" y="178" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">Last synced {sync_esc}</text>
-  <text x="876" y="178" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">3 scheduled workflows · auto-generated SVG</text>
+  <text x="876" y="178" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">auto-generated SVG</text>
+</svg>
+"""
+
+
+def render_activity_svg(theme: str, entries: list[dict[str, str]]) -> str:
+    """Render a sleek Recent Activity feed card SVG (dark or light)."""
+    if theme == "dark":
+        bg = "#0d1117"
+        border = "#21262d"
+        divider = "#21262d"
+        fg = "#f0f6fc"
+        muted = "#8b949e"
+        subtle = "#6e7681"
+        badges = {
+            "Merged": ("#241936", "#8957e5", "#d2a8ff"),
+            "Open": ("#132a1c", "#238636", "#3fb950"),
+            "Closed": ("#31161b", "#da3633", "#f85149"),
+            "Push": ("#122338", "#1f6feb", "#58a6ff"),
+            "Create": ("#122338", "#1f6feb", "#58a6ff"),
+            "Fork": ("#122338", "#1f6feb", "#58a6ff"),
+            "Watch": ("#2b2210", "#9e6a03", "#d29922"),
+        }
+        default_badge = ("#161b22", "#30363d", "#c9d1d9")
+    else:
+        bg = "#ffffff"
+        border = "#d0d7de"
+        divider = "#eaeef2"
+        fg = "#1f2328"
+        muted = "#59636e"
+        subtle = "#656d76"
+        badges = {
+            "Merged": ("#fbefff", "#c297ff", "#8250df"),
+            "Open": ("#dafbe1", "#4ac26b", "#1a7f37"),
+            "Closed": ("#ffebe9", "#ff8182", "#cf222e"),
+            "Push": ("#ddf4ff", "#54aeff", "#0969da"),
+            "Create": ("#ddf4ff", "#54aeff", "#0969da"),
+            "Fork": ("#ddf4ff", "#54aeff", "#0969da"),
+            "Watch": ("#fff8c5", "#d4a72c", "#9a6700"),
+        }
+        default_badge = ("#f6f8fa", "#d0d7de", "#57606a")
+
+    header_h = 48
+    row_h = 56
+    bottom_pad = 10
+    total_h = header_h + row_h * max(1, len(entries)) + bottom_pad
+
+    row_blocks: list[str] = []
+    for idx, entry in enumerate(entries):
+        y = header_h + idx * row_h
+        kind = entry["kind"]
+        badge_bg, badge_stroke, badge_fg = badges.get(kind, default_badge)
+        target_esc = html.escape(truncate(entry["target"], 46))
+        summary_esc = html.escape(truncate(entry["summary"], 72))
+        time_esc = html.escape(entry["time"])
+        kind_esc = html.escape(kind[:8])
+
+        sep = ""
+        if idx < len(entries) - 1:
+            sep = f'  <line x1="24" y1="{y + row_h}" x2="876" y2="{y + row_h}" stroke="{divider}"/>'
+
+        row_blocks.append(
+            f"""  <g transform="translate(0, {y})">
+    <rect x="24" y="16" width="76" height="24" rx="6" fill="{badge_bg}" stroke="{badge_stroke}" stroke-width="1"/>
+    <text x="62" y="32" text-anchor="middle" fill="{badge_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">{kind_esc}</text>
+    <text x="116" y="24" fill="{fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600">{target_esc}</text>
+    <text x="116" y="43" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">{summary_esc}</text>
+    <text x="876" y="32" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{time_esc}</text>
+  </g>
+{sep}"""
+        )
+
+    rows_svg = "\n".join(row_blocks)
+    count_label = f"latest {len(entries)} events"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{total_h}" viewBox="0 0 900 {total_h}" fill="none" role="img" aria-label="Tederbot recent public activity">
+  <rect x="0.5" y="0.5" width="899" height="{total_h - 1}" rx="14" fill="{bg}" stroke="{border}"/>
+
+  <!-- Header -->
+  <text x="24" y="30" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">RECENT ACTIVITY</text>
+  <text x="876" y="30" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(count_label)}</text>
+  <line x1="24" y1="{header_h}" x2="876" y2="{header_h}" stroke="{divider}"/>
+
+{rows_svg}
 </svg>
 """
 
@@ -324,7 +403,7 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 
 def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
-    """Query GitHub API, write SVG cards, and update README.md telemetry table."""
+    """Query GitHub API and write dark/light SVG cards."""
     now_wib = datetime.now(WIB)
     user = github_get(f"/users/{username}", token)
     if not isinstance(user, dict):
@@ -353,38 +432,47 @@ def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
     decided_prs = merged_prs + rejected_prs
     merge_pct = (merged_prs / decided_prs) * 100.0 if decided_prs > 0 else None
 
-    recent_rows: list[str] = []
+    recent_entries: list[dict[str, str]] = []
     for item in pr_items[:5]:
         state = item.get("state")
         merged_at = item.get("pull_request", {}).get("merged_at")
         if state == "open":
-            status = "`Open`"
+            kind = "Open"
         elif merged_at:
-            status = "`Merged`"
+            kind = "Merged"
         else:
-            status = "`Closed`"
+            kind = "Closed"
 
         repo_name = item.get("repository_url", "").split("/repos/")[-1]
         number = item.get("number", "?")
-        url = item.get("html_url", f"https://github.com/{repo_name}")
-        title = truncate(item.get("title", "Untitled PR"))
-        created_str = parse_iso_wib(item["created_at"]).strftime("%Y-%m-%d %H:%M WIB")
-        recent_rows.append(
-            f"| {status} | [{repo_name}#{number}]({url}) | {title} | `{created_str}` |"
+        recent_entries.append(
+            {
+                "kind": kind,
+                "target": f"{repo_name}#{number}",
+                "summary": truncate(item.get("title", "Untitled PR")),
+                "time": parse_iso_wib(item["created_at"]).strftime("%b %d · %H:%M WIB"),
+            }
         )
 
-    if len(recent_rows) < 5:
+    if len(recent_entries) < 5:
         events = github_get(f"/users/{username}/events/public?per_page=15", token)
         if isinstance(events, list):
             for ev in events:
-                if len(recent_rows) >= 5:
+                if len(recent_entries) >= 5:
                     break
                 if ev.get("type") == "PullRequestEvent" and pr_items:
                     continue
-                recent_rows.append(format_event_row(ev))
+                recent_entries.append(build_event_entry(ev))
 
-    if not recent_rows:
-        recent_rows.append("| `Idle` | `Tederbot/Tederbot` | No recent public events | `—` |")
+    if not recent_entries:
+        recent_entries.append(
+            {
+                "kind": "Idle",
+                "target": f"{username}/{username}",
+                "summary": "No recent public activity",
+                "time": "—",
+            }
+        )
 
     last_sync = now_wib.strftime("%Y-%m-%d %H:%M WIB")
     created_date = created_at.strftime("%Y-%m-%d")
@@ -407,33 +495,10 @@ def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
             created_date=created_date,
             last_sync=last_sync,
         )
+        activity_svg = render_activity_svg(theme, recent_entries)
         changed |= write_if_changed(assets_dir / f"banner-{theme}.svg", banner_svg)
         changed |= write_if_changed(assets_dir / f"telemetry-{theme}.svg", telemetry_svg)
-
-    telemetry_md = "\n".join(
-        [
-            "| Type | Target | Summary | Time (WIB) |",
-            "| :--- | :--- | :--- | :--- |",
-            *recent_rows,
-        ]
-    )
-
-    readme_path = repo_root / "README.md"
-    content = readme_path.read_text(encoding="utf-8")
-    pattern = re.compile(
-        rf"({re.escape(START_MARKER)})(.*?)({re.escape(END_MARKER)})",
-        flags=re.DOTALL,
-    )
-    if not pattern.search(content):
-        raise RuntimeError(
-            f"Telemetry markers ({START_MARKER} ... {END_MARKER}) not found in {readme_path}"
-        )
-
-    replacement = f"{START_MARKER}\n{telemetry_md}\n{END_MARKER}"
-    updated = pattern.sub(lambda _: replacement, content, count=1)
-    if updated != content:
-        readme_path.write_text(updated, encoding="utf-8")
-        changed = True
+        changed |= write_if_changed(assets_dir / f"activity-{theme}.svg", activity_svg)
 
     return changed
 

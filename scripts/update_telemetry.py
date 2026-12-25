@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch public GitHub telemetry for Tederbot and generate dark/light SVG cards."""
+"""Fetch public GitHub telemetry for Tederbot and generate unified Archival Dispatch SVGs."""
 
 from __future__ import annotations
 
@@ -15,7 +15,12 @@ from pathlib import Path
 
 API_BASE = "https://api.github.com"
 WIB = timezone(timedelta(hours=7))
-USER_AGENT = "Tederbot-Telemetry-Sync/2.1 (+https://github.com/Tederbot/Tederbot)"
+USER_AGENT = "Tederbot-Telemetry-Sync/3.0 (+https://github.com/Tederbot/Tederbot)"
+
+FONT_SERIF = "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif"
+FONT_JP = "'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif"
+FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
 def github_get(path: str, token: str | None) -> dict | list:
@@ -44,7 +49,7 @@ def parse_iso_wib(iso_str: str) -> datetime:
     return dt.astimezone(WIB)
 
 
-def truncate(text: str, max_len: int = 72) -> str:
+def truncate(text: str, max_len: int = 76) -> str:
     clean = " ".join(text.splitlines()).strip()
     return clean if len(clean) <= max_len else clean[: max_len - 1].rstrip() + "…"
 
@@ -74,10 +79,10 @@ def fetch_all_prs(username: str, token: str | None) -> tuple[int, list[dict]]:
 
 
 def build_event_entry(event: dict) -> dict[str, str]:
-    """Convert a public GitHub event into a normalized activity entry."""
+    """Convert a public GitHub event into a normalized dispatch log entry."""
     etype = event.get("type", "Event").replace("Event", "")
     repo = event.get("repo", {}).get("name", "unknown/repo")
-    created_wib = parse_iso_wib(event["created_at"]).strftime("%b %d · %H:%M WIB")
+    created_wib = parse_iso_wib(event["created_at"]).strftime("%b %d · %H:%M WIB").upper()
     payload = event.get("payload", {})
 
     detail = etype
@@ -113,96 +118,7 @@ def build_event_entry(event: dict) -> dict[str, str]:
     }
 
 
-def render_banner_svg(theme: str, created_label: str) -> str:
-    """Render a crisp, dark/light-aware header banner SVG."""
-    if theme == "dark":
-        bg = "#0d1117"
-        card_grad_end = "#121821"
-        border = "#21262d"
-        dot = "#21262d"
-        fg = "#f0f6fc"
-        muted = "#8b949e"
-        subtle = "#6e7681"
-        accent = "#3fb950"
-        accent_soft = "#162b1f"
-        accent_border = "#238636"
-        pill_bg = "#161b22"
-        pill_border = "#30363d"
-        pill_fg = "#c9d1d9"
-        icon_bg = "#161b22"
-    else:
-        bg = "#ffffff"
-        card_grad_end = "#f6f8fa"
-        border = "#d0d7de"
-        dot = "#e5e9ef"
-        fg = "#1f2328"
-        muted = "#59636e"
-        subtle = "#656d76"
-        accent = "#1a7f37"
-        accent_soft = "#dafbe1"
-        accent_border = "#4ac26b"
-        pill_bg = "#f6f8fa"
-        pill_border = "#d0d7de"
-        pill_fg = "#24292f"
-        icon_bg = "#f6f8fa"
-
-    created_esc = html.escape(created_label)
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" fill="none" role="img" aria-label="Tederbot — Automated coding and PR bot for @Tederby">
-  <defs>
-    <linearGradient id="bg-{theme}" x1="0" y1="0" x2="900" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{bg}"/>
-      <stop offset="100%" stop-color="{card_grad_end}"/>
-    </linearGradient>
-    <pattern id="dots-{theme}" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="{dot}"/>
-    </pattern>
-  </defs>
-
-  <rect x="0.5" y="0.5" width="899" height="199" rx="14" fill="url(#bg-{theme})" stroke="{border}"/>
-  <rect x="1" y="1" width="898" height="198" rx="13.5" fill="url(#dots-{theme})" opacity="0.75"/>
-
-  <!-- Left geometric bot mark -->
-  <g transform="translate(36, 48)">
-    <rect x="0" y="0" width="64" height="64" rx="14" fill="{icon_bg}" stroke="{pill_border}" stroke-width="1.2"/>
-    <rect x="15" y="20" width="34" height="26" rx="7" stroke="{fg}" stroke-width="2.2" fill="none"/>
-    <line x1="32" y1="12" x2="32" y2="20" stroke="{fg}" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="32" cy="10" r="2.5" fill="{accent}"/>
-    <circle cx="25" cy="33" r="2.8" fill="{accent}"/>
-    <circle cx="39" cy="33" r="2.8" fill="{accent}"/>
-    <line x1="10" y1="33" x2="15" y2="33" stroke="{muted}" stroke-width="2" stroke-linecap="round"/>
-    <line x1="49" y1="33" x2="54" y2="33" stroke="{muted}" stroke-width="2" stroke-linecap="round"/>
-  </g>
-
-  <!-- Title + native-style bot pill -->
-  <g transform="translate(120, 48)">
-    <text x="0" y="31" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8">Tederbot</text>
-    <g transform="translate(154, 9)">
-      <rect x="0" y="0" width="44" height="24" rx="12" fill="{accent_soft}" stroke="{accent_border}" stroke-width="1"/>
-      <text x="22" y="16" text-anchor="middle" fill="{accent}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600">bot</text>
-    </g>
-    <text x="0" y="60" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Automated coding, maintenance, and PR bot for @Tederby</text>
-  </g>
-
-  <!-- Bottom metadata pills -->
-  <g transform="translate(36, 144)">
-    <rect x="0" y="0" width="186" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
-    <circle cx="14" cy="14" r="3.5" fill="{accent}"/>
-    <text x="26" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">maintainer: @Tederby</text>
-
-    <rect x="198" y="0" width="194" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
-    <text x="212" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">flow: fork → branch → pr</text>
-
-    <rect x="404" y="0" width="160" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
-    <text x="418" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">since: {created_esc}</text>
-
-    <text x="828" y="18" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">github.com/Tederbot</text>
-  </g>
-</svg>
-"""
-
-
-def render_telemetry_svg(
+def render_dispatch_svg(
     theme: str,
     total_prs: int,
     open_prs: int,
@@ -213,182 +129,184 @@ def render_telemetry_svg(
     public_repos: int,
     days_active: int,
     created_date: str,
+    created_label: str,
     last_sync: str,
+    entries: list[dict[str, str]],
 ) -> str:
-    """Render a clean 4-tile bento telemetry card SVG (dark or light)."""
+    """Render a unified Archival Dispatch Sheet SVG (Paper light or Night dark)."""
     if theme == "dark":
-        bg = "#0d1117"
-        tile_bg = "#161b22"
-        border = "#21262d"
-        tile_border = "#30363d"
-        fg = "#f0f6fc"
-        muted = "#8b949e"
-        subtle = "#6e7681"
-        accent = "#3fb950"
-        purple = "#a371f7"
-        blue = "#58a6ff"
-        bar_bg = "#21262d"
+        bg = "#12110f"
+        ink = "#e9e2d4"
+        ink_muted = "#9f9688"
+        ink_faint = "#736b60"
+        rule = "#2d2923"
+        rule_strong = "#e9e2d4"
+        accent = "#d65745"
+        accent_soft = "rgba(214, 87, 69, 0.14)"
+        obi_bg = "#e9e2d4"
+        obi_ink = "#12110f"
+        obi_muted = "#5c554b"
+        obi_inner = "#c6beb0"
     else:
-        bg = "#ffffff"
-        tile_bg = "#f6f8fa"
-        border = "#d0d7de"
-        tile_border = "#d8dee4"
-        fg = "#1f2328"
-        muted = "#59636e"
-        subtle = "#656d76"
-        accent = "#1a7f37"
-        purple = "#8250df"
-        blue = "#0969da"
-        bar_bg = "#e5e9ef"
+        bg = "#f3efe6"
+        ink = "#191714"
+        ink_muted = "#5c554b"
+        ink_faint = "#847b6f"
+        rule = "#d5ccb9"
+        rule_strong = "#191714"
+        accent = "#b03122"
+        accent_soft = "rgba(176, 49, 34, 0.08)"
+        obi_bg = "#191714"
+        obi_ink = "#f3efe6"
+        obi_muted = "#a39a8c"
+        obi_inner = "#3a352f"
 
     if merge_pct is not None:
         merge_val = f"{merge_pct:.0f}%" if merge_pct.is_integer() else f"{merge_pct:.1f}%"
         merge_sub = f"{merged_prs} of {decided_prs} decided"
-        bar_width = max(4, int(round(164 * (merge_pct / 100.0))))
     elif open_prs > 0:
         merge_val = "—"
         merge_sub = f"{open_prs} open · 0 decided"
-        bar_width = 0
     else:
         merge_val = "—"
         merge_sub = "no PRs decided yet"
-        bar_width = 0
 
     pr_sub = f"{merged_prs} merged · {open_prs} open"
     if rejected_prs > 0:
         pr_sub += f" · {rejected_prs} closed"
 
-    sync_esc = html.escape(last_sync)
-    created_esc = html.escape(created_date)
+    total_prs_fmt = f"{total_prs:02d}"
+    public_repos_fmt = f"{public_repos:02d}"
+    entries_count_fmt = f"LATEST {len(entries):02d} {'ENTRY' if len(entries) == 1 else 'ENTRIES'}"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="196" viewBox="0 0 900 196" fill="none" role="img" aria-label="Tederbot live telemetry summary">
-  <rect x="0.5" y="0.5" width="899" height="195" rx="14" fill="{bg}" stroke="{border}"/>
-
-  <!-- Tile 1: Pull Requests -->
-  <g transform="translate(24, 24)">
-    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
-    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">PULL REQUESTS</text>
-    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{total_prs}</text>
-    <circle cx="20" cy="89" r="3.5" fill="{purple}"/>
-    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(pr_sub)}</text>
-  </g>
-
-  <!-- Tile 2: Merge Rate -->
-  <g transform="translate(238, 24)">
-    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
-    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">MERGE RATE</text>
-    <text x="16" y="64" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{html.escape(merge_val)}</text>
-    <rect x="16" y="74" width="164" height="5" rx="2.5" fill="{bar_bg}"/>
-    <rect x="16" y="74" width="{bar_width}" height="5" rx="2.5" fill="{accent}"/>
-    <text x="16" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(merge_sub)}</text>
-  </g>
-
-  <!-- Tile 3: Public Repos -->
-  <g transform="translate(452, 24)">
-    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
-    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">PUBLIC REPOS</text>
-    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{public_repos}</text>
-    <circle cx="20" cy="89" r="3.5" fill="{blue}"/>
-    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">fork &amp; PR workspaces</text>
-  </g>
-
-  <!-- Tile 4: Active Age -->
-  <g transform="translate(666, 24)">
-    <rect x="0" y="0" width="210" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
-    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ACTIVE AGE</text>
-    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{days_active}d</text>
-    <circle cx="20" cy="89" r="3.5" fill="{accent}"/>
-    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">online since {created_esc}</text>
-  </g>
-
-  <!-- Footer bar -->
-  <line x1="24" y1="154" x2="876" y2="154" stroke="{border}"/>
-  <circle cx="32" cy="174" r="3.5" fill="{accent}"/>
-  <text x="44" y="178" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">Last synced {sync_esc}</text>
-  <text x="876" y="178" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">auto-generated SVG</text>
-</svg>
-"""
-
-
-def render_activity_svg(theme: str, entries: list[dict[str, str]]) -> str:
-    """Render a sleek Recent Activity feed card SVG (dark or light)."""
-    if theme == "dark":
-        bg = "#0d1117"
-        border = "#21262d"
-        divider = "#21262d"
-        fg = "#f0f6fc"
-        muted = "#8b949e"
-        subtle = "#6e7681"
-        badges = {
-            "Merged": ("#241936", "#8957e5", "#d2a8ff"),
-            "Open": ("#132a1c", "#238636", "#3fb950"),
-            "Closed": ("#31161b", "#da3633", "#f85149"),
-            "Push": ("#122338", "#1f6feb", "#58a6ff"),
-            "Create": ("#122338", "#1f6feb", "#58a6ff"),
-            "Fork": ("#122338", "#1f6feb", "#58a6ff"),
-            "Watch": ("#2b2210", "#9e6a03", "#d29922"),
-        }
-        default_badge = ("#161b22", "#30363d", "#c9d1d9")
-    else:
-        bg = "#ffffff"
-        border = "#d0d7de"
-        divider = "#eaeef2"
-        fg = "#1f2328"
-        muted = "#59636e"
-        subtle = "#656d76"
-        badges = {
-            "Merged": ("#fbefff", "#c297ff", "#8250df"),
-            "Open": ("#dafbe1", "#4ac26b", "#1a7f37"),
-            "Closed": ("#ffebe9", "#ff8182", "#cf222e"),
-            "Push": ("#ddf4ff", "#54aeff", "#0969da"),
-            "Create": ("#ddf4ff", "#54aeff", "#0969da"),
-            "Fork": ("#ddf4ff", "#54aeff", "#0969da"),
-            "Watch": ("#fff8c5", "#d4a72c", "#9a6700"),
-        }
-        default_badge = ("#f6f8fa", "#d0d7de", "#57606a")
-
-    header_h = 48
-    row_h = 56
-    bottom_pad = 10
-    total_h = header_h + row_h * max(1, len(entries)) + bottom_pad
-
+    log_header_y = 326
+    log_start_y = 364
+    row_h = 50
     row_blocks: list[str] = []
+
     for idx, entry in enumerate(entries):
-        y = header_h + idx * row_h
+        y = log_start_y + idx * row_h
         kind = entry["kind"]
-        badge_bg, badge_stroke, badge_fg = badges.get(kind, default_badge)
-        target_esc = html.escape(truncate(entry["target"], 46))
-        summary_esc = html.escape(truncate(entry["summary"], 72))
-        time_esc = html.escape(entry["time"])
-        kind_esc = html.escape(kind[:8])
+        kind_upper = html.escape(kind[:8].upper())
+        is_pr_highlight = kind in {"Merged", "Open"}
+        tag_stroke = accent if is_pr_highlight else rule
+        tag_fill = accent_soft if is_pr_highlight else "none"
+        tag_fg = accent if is_pr_highlight else ink_muted
+
+        target_esc = html.escape(truncate(entry["target"], 48))
+        summary_esc = html.escape(truncate(entry["summary"], 76))
+        time_esc = html.escape(entry["time"].upper())
+        idx_label = f"{idx + 1:02d}"
 
         sep = ""
         if idx < len(entries) - 1:
-            sep = f'  <line x1="24" y1="{y + row_h}" x2="876" y2="{y + row_h}" stroke="{divider}"/>'
+            sep = (
+                f'  <line x1="44" y1="{y + row_h}" x2="856" y2="{y + row_h}" '
+                f'stroke="{rule}" stroke-width="0.75" stroke-dasharray="2 3"/>'
+            )
 
         row_blocks.append(
             f"""  <g transform="translate(0, {y})">
-    <rect x="24" y="16" width="76" height="24" rx="6" fill="{badge_bg}" stroke="{badge_stroke}" stroke-width="1"/>
-    <text x="62" y="32" text-anchor="middle" fill="{badge_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">{kind_esc}</text>
-    <text x="116" y="24" fill="{fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600">{target_esc}</text>
-    <text x="116" y="43" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">{summary_esc}</text>
-    <text x="876" y="32" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{time_esc}</text>
+    <text x="44" y="29" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="11">{idx_label}</text>
+    <rect x="74" y="15" width="64" height="20" fill="{tag_fill}" stroke="{tag_stroke}" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="{tag_fg}" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.9">{kind_upper}</text>
+    <text x="154" y="22" fill="{ink}" font-family="{FONT_MONO}" font-size="12" font-weight="600">{target_esc}</text>
+    <text x="154" y="39" fill="{ink_muted}" font-family="{FONT_SANS}" font-size="11.5">{summary_esc}</text>
+    <text x="856" y="29" text-anchor="end" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="10" letter-spacing="0.6">{time_esc}</text>
   </g>
 {sep}"""
         )
 
     rows_svg = "\n".join(row_blocks)
-    count_label = f"latest {len(entries)} events"
+    footer_rule_y = log_start_y + max(1, len(entries)) * row_h + 4
+    footer_text_y = footer_rule_y + 25
+    total_h = footer_rule_y + 66
+    frame_h = total_h - 37
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{total_h}" viewBox="0 0 900 {total_h}" fill="none" role="img" aria-label="Tederbot recent public activity">
-  <rect x="0.5" y="0.5" width="899" height="{total_h - 1}" rx="14" fill="{bg}" stroke="{border}"/>
+    created_upper = html.escape(created_label.upper())
+    created_date_esc = html.escape(created_date)
+    sync_upper = html.escape(last_sync.upper())
 
-  <!-- Header -->
-  <text x="24" y="30" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">RECENT ACTIVITY</text>
-  <text x="876" y="30" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(count_label)}</text>
-  <line x1="24" y1="{header_h}" x2="876" y2="{header_h}" stroke="{divider}"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{total_h}" viewBox="0 0 900 {total_h}" fill="none" role="img" aria-label="Tederbot — Archival Dispatch Sheet for @Tederby">
+  <!-- Full-bleed Paper / Night surface -->
+  <rect x="0" y="0" width="900" height="{total_h}" fill="{bg}"/>
+
+  <!-- Outer archival plate margin frame -->
+  <rect x="18.5" y="18.5" width="863" height="{frame_h}" fill="none" stroke="{rule}" stroke-width="1"/>
+
+  <!-- ZONE 1: MASTHEAD -->
+  <line x1="44" y1="44" x2="856" y2="44" stroke="{rule_strong}" stroke-width="1.5"/>
+
+  <!-- Hanko seal mark (機) + editorial kicker -->
+  <g transform="translate(44, 72)">
+    <rect x="0" y="0" width="28" height="28" fill="none" stroke="{accent}" stroke-width="1.4"/>
+    <rect x="3" y="3" width="22" height="22" fill="none" stroke="{accent}" stroke-width="0.6" opacity="0.75"/>
+    <text x="14" y="19.5" text-anchor="middle" fill="{accent}" font-family="{FONT_JP}" font-size="15" font-weight="600">機</text>
+    <text x="40" y="18" fill="{accent}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.8">AUTOMATED DISPATCH · @TEDERBY</text>
+  </g>
+
+  <!-- Display title & subtitle -->
+  <text x="44" y="158" fill="{ink}" font-family="{FONT_SERIF}" font-size="50" font-weight="400" letter-spacing="-0.6">Tederbot</text>
+  <text x="44" y="192" fill="{ink_muted}" font-family="{FONT_SERIF}" font-style="italic" font-size="16">Automated coding, maintenance, and pull-request dispatch.</text>
+
+  <!-- Right vertical Obi strip (発送記録) -->
+  <g transform="translate(774, 44)">
+    <rect x="0" y="0" width="70" height="184" fill="{obi_bg}"/>
+    <rect x="0" y="0" width="70" height="3" fill="{accent}"/>
+    <rect x="5.5" y="8.5" width="59" height="169" fill="none" stroke="{obi_inner}" stroke-width="0.75"/>
+    <text x="35" y="42" text-anchor="middle" fill="{obi_ink}" font-family="{FONT_JP}" font-size="18">発</text>
+    <text x="35" y="68" text-anchor="middle" fill="{obi_ink}" font-family="{FONT_JP}" font-size="18">送</text>
+    <text x="35" y="94" text-anchor="middle" fill="{obi_ink}" font-family="{FONT_JP}" font-size="18">記</text>
+    <text x="35" y="120" text-anchor="middle" fill="{obi_ink}" font-family="{FONT_JP}" font-size="18">録</text>
+    <text x="35" y="162" text-anchor="middle" fill="{obi_muted}" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="0.8">BOT · 01</text>
+  </g>
+
+  <!-- Masthead closing rule -->
+  <line x1="44" y1="228" x2="856" y2="228" stroke="{rule_strong}" stroke-width="1.2"/>
+
+  <!-- ZONE 2: TELEMETRY SPEC STRIP (4 hairline columns, zero bento boxes) -->
+  <g>
+    <!-- Column 1: Pull Requests -->
+    <text x="44" y="250" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4">PULL REQUESTS</text>
+    <text x="44" y="286" fill="{ink}" font-family="{FONT_SERIF}" font-size="30" font-weight="400">{total_prs_fmt}</text>
+    <text x="44" y="308" fill="{ink_muted}" font-family="{FONT_MONO}" font-size="10.5">{html.escape(pr_sub)}</text>
+
+    <line x1="247" y1="244" x2="247" y2="310" stroke="{rule}" stroke-width="1"/>
+
+    <!-- Column 2: Merge Rate -->
+    <text x="265" y="250" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4">MERGE RATE</text>
+    <text x="265" y="286" fill="{ink}" font-family="{FONT_SERIF}" font-size="30" font-weight="400">{html.escape(merge_val)}</text>
+    <text x="265" y="308" fill="{ink_muted}" font-family="{FONT_MONO}" font-size="10.5">{html.escape(merge_sub)}</text>
+
+    <line x1="450" y1="244" x2="450" y2="310" stroke="{rule}" stroke-width="1"/>
+
+    <!-- Column 3: Workspaces -->
+    <text x="468" y="250" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4">WORKSPACES</text>
+    <text x="468" y="286" fill="{ink}" font-family="{FONT_SERIF}" font-size="30" font-weight="400">{public_repos_fmt}</text>
+    <text x="468" y="308" fill="{ink_muted}" font-family="{FONT_MONO}" font-size="10.5">fork &amp; PR repos</text>
+
+    <line x1="653" y1="244" x2="653" y2="310" stroke="{rule}" stroke-width="1"/>
+
+    <!-- Column 4: Active Age -->
+    <text x="671" y="250" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.4">ACTIVE AGE</text>
+    <text x="671" y="286" fill="{ink}" font-family="{FONT_SERIF}" font-size="30" font-weight="400">{days_active}d</text>
+    <text x="671" y="308" fill="{ink_muted}" font-family="{FONT_MONO}" font-size="10.5">since {created_date_esc}</text>
+  </g>
+
+  <line x1="44" y1="{log_header_y}" x2="856" y2="{log_header_y}" stroke="{rule}" stroke-width="1"/>
+
+  <!-- ZONE 3: DISPATCH LOG -->
+  <text x="44" y="350" fill="{accent}" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.8">DISPATCH LOG</text>
+  <text x="150" y="350" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2">·  RECENT PUBLIC ACTIVITY</text>
+  <text x="856" y="350" text-anchor="end" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2">{html.escape(entries_count_fmt)}</text>
+  <line x1="44" y1="{log_start_y}" x2="856" y2="{log_start_y}" stroke="{rule}" stroke-width="1"/>
 
 {rows_svg}
+
+  <!-- ZONE 4: COLOPHON FOOTER -->
+  <line x1="44" y1="{footer_rule_y}" x2="856" y2="{footer_rule_y}" stroke="{rule_strong}" stroke-width="1.2"/>
+  <text x="44" y="{footer_text_y}" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE {created_upper}   ·   SYNCED {sync_upper}</text>
+  <text x="856" y="{footer_text_y}" text-anchor="end" fill="{ink_faint}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
 </svg>
 """
 
@@ -403,7 +321,7 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 
 def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
-    """Query GitHub API and write dark/light SVG cards."""
+    """Query GitHub API and write unified dark/light Archival Dispatch Sheet SVGs."""
     now_wib = datetime.now(WIB)
     user = github_get(f"/users/{username}", token)
     if not isinstance(user, dict):
@@ -450,7 +368,7 @@ def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
                 "kind": kind,
                 "target": f"{repo_name}#{number}",
                 "summary": truncate(item.get("title", "Untitled PR")),
-                "time": parse_iso_wib(item["created_at"]).strftime("%b %d · %H:%M WIB"),
+                "time": parse_iso_wib(item["created_at"]).strftime("%b %d · %H:%M WIB").upper(),
             }
         )
 
@@ -481,8 +399,7 @@ def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
     assets_dir = repo_root / "assets"
     changed = False
     for theme in ("dark", "light"):
-        banner_svg = render_banner_svg(theme, created_label)
-        telemetry_svg = render_telemetry_svg(
+        dispatch_svg = render_dispatch_svg(
             theme=theme,
             total_prs=total_prs,
             open_prs=open_prs,
@@ -493,12 +410,11 @@ def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
             public_repos=public_repos,
             days_active=days_active,
             created_date=created_date,
+            created_label=created_label,
             last_sync=last_sync,
+            entries=recent_entries,
         )
-        activity_svg = render_activity_svg(theme, recent_entries)
-        changed |= write_if_changed(assets_dir / f"banner-{theme}.svg", banner_svg)
-        changed |= write_if_changed(assets_dir / f"telemetry-{theme}.svg", telemetry_svg)
-        changed |= write_if_changed(assets_dir / f"activity-{theme}.svg", activity_svg)
+        changed |= write_if_changed(assets_dir / f"dispatch-{theme}.svg", dispatch_svg)
 
     return changed
 

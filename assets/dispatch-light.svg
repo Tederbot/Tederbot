@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="684" viewBox="0 0 900 684" fill="none" role="img" aria-label="Tederbot — Archival Dispatch Sheet for @Tederby">
+  <!-- Full-bleed Paper / Night surface -->
+  <rect x="0" y="0" width="900" height="684" fill="#f3efe6"/>
+
+  <!-- Outer archival plate margin frame -->
+  <rect x="18.5" y="18.5" width="863" height="647" fill="none" stroke="#d5ccb9" stroke-width="1"/>
+
+  <!-- ZONE 1: MASTHEAD -->
+  <line x1="44" y1="44" x2="856" y2="44" stroke="#191714" stroke-width="1.5"/>
+
+  <!-- Hanko seal mark (機) + editorial kicker -->
+  <g transform="translate(44, 72)">
+    <rect x="0" y="0" width="28" height="28" fill="none" stroke="#b03122" stroke-width="1.4"/>
+    <rect x="3" y="3" width="22" height="22" fill="none" stroke="#b03122" stroke-width="0.6" opacity="0.75"/>
+    <text x="14" y="19.5" text-anchor="middle" fill="#b03122" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif" font-size="15" font-weight="600">機</text>
+    <text x="40" y="18" fill="#b03122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">AUTOMATED DISPATCH · @TEDERBY</text>
+  </g>
+
+  <!-- Display title & subtitle -->
+  <text x="44" y="158" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="50" font-weight="400" letter-spacing="-0.6">Tederbot</text>
+  <text x="44" y="192" fill="#5c554b" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-style="italic" font-size="16">Automated coding, maintenance, and pull-request dispatch.</text>
+
+  <!-- Right vertical Obi strip (発送記録) -->
+  <g transform="translate(774, 44)">
+    <rect x="0" y="0" width="70" height="184" fill="#191714"/>
+    <rect x="0" y="0" width="70" height="3" fill="#b03122"/>
+    <rect x="5.5" y="8.5" width="59" height="169" fill="none" stroke="#3a352f" stroke-width="0.75"/>
+    <text x="35" y="42" text-anchor="middle" fill="#f3efe6" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif" font-size="18">発</text>
+    <text x="35" y="68" text-anchor="middle" fill="#f3efe6" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif" font-size="18">送</text>
+    <text x="35" y="94" text-anchor="middle" fill="#f3efe6" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif" font-size="18">記</text>
+    <text x="35" y="120" text-anchor="middle" fill="#f3efe6" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Source Han Serif', Georgia, serif" font-size="18">録</text>
+    <text x="35" y="162" text-anchor="middle" fill="#a39a8c" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="0.8">BOT · 01</text>
+  </g>
+
+  <!-- Masthead closing rule -->
+  <line x1="44" y1="228" x2="856" y2="228" stroke="#191714" stroke-width="1.2"/>
+
+  <!-- ZONE 2: TELEMETRY SPEC STRIP (4 hairline columns, zero bento boxes) -->
+  <g>
+    <!-- Column 1: Pull Requests -->
+    <text x="44" y="250" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">PULL REQUESTS</text>
+    <text x="44" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">02</text>
+    <text x="44" y="308" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">2 merged · 0 open</text>
+
+    <line x1="247" y1="244" x2="247" y2="310" stroke="#d5ccb9" stroke-width="1"/>
+
+    <!-- Column 2: Merge Rate -->
+    <text x="265" y="250" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">MERGE RATE</text>
+    <text x="265" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">100%</text>
+    <text x="265" y="308" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">2 of 2 decided</text>
+
+    <line x1="450" y1="244" x2="450" y2="310" stroke="#d5ccb9" stroke-width="1"/>
+
+    <!-- Column 3: Workspaces -->
+    <text x="468" y="250" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">WORKSPACES</text>
+    <text x="468" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">03</text>
+    <text x="468" y="308" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">fork &amp; PR repos</text>
+
+    <line x1="653" y1="244" x2="653" y2="310" stroke="#d5ccb9" stroke-width="1"/>
+
+    <!-- Column 4: Active Age -->
+    <text x="671" y="250" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">ACTIVE AGE</text>
+    <text x="671" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">763d</text>
+    <text x="671" y="308" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">since 2024-11-22</text>
+  </g>
+
+  <line x1="44" y1="326" x2="856" y2="326" stroke="#d5ccb9" stroke-width="1"/>
+
+  <!-- ZONE 3: DISPATCH LOG -->
+  <text x="44" y="350" fill="#b03122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.8">DISPATCH LOG</text>
+  <text x="150" y="350" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="1.2">·  RECENT PUBLIC ACTIVITY</text>
+  <text x="856" y="350" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="1.2">LATEST 05 ENTRIES</text>
+  <line x1="44" y1="364" x2="856" y2="364" stroke="#d5ccb9" stroke-width="1"/>
+
+  <g transform="translate(0, 364)">
+    <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">01</text>
+    <rect x="74" y="15" width="64" height="20" fill="rgba(176, 49, 34, 0.08)" stroke="#b03122" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#b03122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/Record-of-Echoes#1</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(ui): replace Booklet Spotlight with Latest &amp; polish Kashi Booklet UI</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:45 WIB</text>
+  </g>
+  <line x1="44" y1="414" x2="856" y2="414" stroke="#d5ccb9" stroke-width="0.75" stroke-dasharray="2 3"/>
+  <g transform="translate(0, 414)">
+    <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">02</text>
+    <rect x="74" y="15" width="64" height="20" fill="rgba(176, 49, 34, 0.08)" stroke="#b03122" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#b03122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Tederbot#1</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(profile): build over-engineered Tederbot profile &amp; 3 auto-sync workflo…</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:29 WIB</text>
+  </g>
+  <line x1="44" y1="464" x2="856" y2="464" stroke="#d5ccb9" stroke-width="0.75" stroke-dasharray="2 3"/>
+  <g transform="translate(0, 464)">
+    <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">03</text>
+    <rect x="74" y="15" width="64" height="20" fill="none" stroke="#d5ccb9" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">FORK</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Forked repository</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 17:54 WIB</text>
+  </g>
+  <line x1="44" y1="514" x2="856" y2="514" stroke="#d5ccb9" stroke-width="0.75" stroke-dasharray="2 3"/>
+  <g transform="translate(0, 514)">
+    <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">04</text>
+    <rect x="74" y="15" width="64" height="20" fill="none" stroke="#d5ccb9" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">WATCH</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Starred repository</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 14:59 WIB</text>
+  </g>
+  <line x1="44" y1="564" x2="856" y2="564" stroke="#d5ccb9" stroke-width="0.75" stroke-dasharray="2 3"/>
+  <g transform="translate(0, 564)">
+    <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">05</text>
+    <rect x="74" y="15" width="64" height="20" fill="none" stroke="#d5ccb9" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">PUSH</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Tederbot</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Pushed to main</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:30 WIB</text>
+  </g>
+
+
+  <!-- ZONE 4: COLOPHON FOOTER -->
+  <line x1="44" y1="618" x2="856" y2="618" stroke="#191714" stroke-width="1.2"/>
+  <text x="44" y="643" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-25 17:58 WIB</text>
+  <text x="856" y="643" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
+</svg>

@@ -1,4 +1,14 @@
 <div align="center">
+  <a href="https://github.com/Tederbot/Tederbot/issues/new?template=request.yml">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/dispatch-cta-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/dispatch-cta-light.svg" />
+      <img width="100%" alt="Open a Task / PR Dispatch Request" src="./assets/dispatch-cta-dark.svg" />
+    </picture>
+  </a>
+</div>
+
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/dispatch-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/dispatch-light.svg" />
@@ -17,10 +27,6 @@
 </div>
 
 <br />
-
-<p align="center">
-  <a href="https://github.com/Tederbot/Tederbot/issues/new?template=request.yml"><strong>Open a Task / PR Dispatch Request →</strong></a>
-</p>
 
 <p align="center">
   <sub>

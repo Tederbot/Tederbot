@@ -2,40 +2,221 @@ name: Request Acknowledgment
 
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
 
 permissions:
   issues: write
 
 jobs:
   ack:
-    if: github.event.issue.user.type != 'Bot'
+    if: github.event.issue.user.type != 'Bot' && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     steps:
-      - name: Label and acknowledge request
+      - name: Validate, label, and acknowledge request
         uses: actions/github-script@v7
         with:
           script: |
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
+            const body = context.payload.issue.body || '';
+            const MARKER = '<!-- tederbot-preflight-ack -->';
 
-            await github.rest.issues.addLabels({
-              owner,
-              repo,
-              issue_number,
-              labels: ['queued'],
-            });
+            const sanitizeInline = (str) =>
+              String(str || '').replace(/[`\r\n]/g, ' ').trim();
 
-            await github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number,
-              body: [
-                '> **[Tederbot Dispatch]** Request logged and queued for triage.',
+            function parseSections(md) {
+              const sections = {};
+              const normalized = md.replace(/\r\n/g, '\n');
+              const parts = normalized.split(/^###\s+/m);
+              for (const part of parts.slice(1)) {
+                const nl = part.indexOf('\n');
+                if (nl === -1) continue;
+                const heading = part.slice(0, nl).trim();
+                const rawVal = part.slice(nl + 1).trim();
+                const val = /^_no response_$/i.test(rawVal) ? '' : rawVal;
+                sections[heading] = val;
+              }
+              return sections;
+            }
+
+            function parseTargetRepo(raw) {
+              if (!raw) return null;
+              let cleaned = raw.trim().replace(/^`|`$/g, '').trim();
+              cleaned = cleaned.replace(/^https?:\/\/(www\.)?github\.com\//i, '');
+              cleaned = cleaned.replace(/^github\.com\//i, '');
+              cleaned = cleaned.replace(/^\/+|\/+$/g, '');
+              const segments = cleaned.split('/');
+              if (segments.length < 2) return null;
+              const targetOwner = segments[0].trim();
+              const targetRepo = segments[1].trim().replace(/\.git$/i, '');
+              if (
+                !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(targetOwner) ||
+                !/^[A-Za-z0-9._-]{1,100}$/.test(targetRepo)
+              ) {
+                return null;
+              }
+              return { targetOwner, targetRepo };
+            }
+
+            const sections = parseSections(body);
+            const targetRaw = sections['Target Repository'] || '';
+            const baseBranch = (sections['Base Branch'] || '').replace(/^`|`$/g, '').trim();
+            const taskSpec = sections['Task Specification'] || '';
+            const prType = sanitizeInline(sections['Pull Request Type'] || 'Normal PR');
+
+            const errors = [];
+            let repoData = null;
+            let effectiveBranch = baseBranch;
+
+            const parsed = parseTargetRepo(targetRaw);
+            if (!parsed) {
+              errors.push(
+                '**Target Repository** must be a valid `owner/repo` slug or GitHub repository URL.'
+              );
+            } else {
+              const { targetOwner, targetRepo } = parsed;
+              const slug = `${targetOwner}/${targetRepo}`;
+              try {
+                const res = await github.rest.repos.get({
+                  owner: targetOwner,
+                  repo: targetRepo,
+                });
+                repoData = res.data;
+
+                if (repoData.private) {
+                  errors.push(`Repository \`${slug}\` is private. Public repositories only.`);
+                }
+                if (repoData.archived) {
+                  errors.push(`Repository \`${slug}\` is archived (read-only).`);
+                }
+                if (repoData.disabled) {
+                  errors.push(`Repository \`${slug}\` is currently disabled.`);
+                }
+                if (repoData.allow_forking === false) {
+                  errors.push(`Repository \`${slug}\` does not allow forking.`);
+                }
+
+                effectiveBranch = baseBranch || repoData.default_branch;
+                if (baseBranch) {
+                  try {
+                    await github.rest.repos.getBranch({
+                      owner: targetOwner,
+                      repo: targetRepo,
+                      branch: baseBranch,
+                    });
+                  } catch (branchErr) {
+                    if (branchErr.status === 404) {
+                      errors.push(
+                        `Base branch \`${sanitizeInline(baseBranch)}\` was not found in \`${slug}\` (default branch is \`${repoData.default_branch}\`).`
+                      );
+                    } else {
+                      errors.push(
+                        `Could not verify base branch \`${sanitizeInline(baseBranch)}\` in \`${slug}\` (HTTP ${branchErr.status || 'error'}).`
+                      );
+                    }
+                  }
+                }
+              } catch (repoErr) {
+                if (repoErr.status === 404) {
+                  errors.push(
+                    `Repository \`${slug}\` was not found or is private.`
+                  );
+                } else {
+                  errors.push(
+                    `Could not inspect repository \`${slug}\` (HTTP ${repoErr.status || 'error'}).`
+                  );
+                }
+              }
+            }
+
+            if (taskSpec.replace(/\s+/g, ' ').trim().length < 15) {
+              errors.push(
+                '**Task Specification** is too brief — please provide a concrete description of the change and expected behavior.'
+              );
+            }
+
+            const existingLabels = (context.payload.issue.labels || []).map((l) => l.name);
+            const removeLabelIfPresent = async (name) => {
+              if (!existingLabels.includes(name)) return;
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number, name });
+              } catch (err) {
+                if (err.status !== 404) throw err;
+              }
+            };
+
+            let commentBody;
+            if (errors.length === 0 && repoData) {
+              await removeLabelIfPresent('needs-info');
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number,
+                labels: ['queued'],
+              });
+
+              const metaParts = [
+                repoData.language || null,
+                'public',
+                'forkable',
+              ].filter(Boolean).join(' · ');
+
+              commentBody = [
+                MARKER,
+                '> **[Tederbot Dispatch]** Preflight checks passed — request logged and queued for triage.',
+                '',
+                `- **Target:** [\`${repoData.full_name}\`](${repoData.html_url}) (${metaParts})`,
+                `- **Base Branch:** \`${effectiveBranch}\``,
+                `- **PR Type:** ${prType}`,
                 '',
                 'Operator `@Tederby` has been notified. If accepted, `Tederbot` will fork the target repository, implement the scoped changes on a feature branch, run local checks, and open a pull request back upstream.',
                 '',
                 '---',
-                '_Automated acknowledgment — no code changes have been executed yet._',
-              ].join('\n'),
+                '_Automated preflight & acknowledgment — no code changes have been executed yet._',
+              ].join('\n');
+            } else {
+              await removeLabelIfPresent('queued');
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number,
+                labels: ['needs-info'],
+              });
+
+              commentBody = [
+                MARKER,
+                '> **[Tederbot Dispatch]** Preflight validation failed — not queued yet.',
+                '',
+                'Please resolve the following item(s) by editing the issue description above; validation will re-run automatically:',
+                ...errors.map((e) => `- ${e}`),
+                '',
+                '---',
+                '_Automated preflight check — no code changes have been executed._',
+              ].join('\n');
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
             });
+            const existing = comments.find(
+              (c) => (c.body || '').includes(MARKER)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body: commentBody,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body: commentBody,
+              });
+            }

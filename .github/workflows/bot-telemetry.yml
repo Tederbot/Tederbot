@@ -1,0 +1,48 @@
+name: Sync Bot Telemetry
+
+on:
+  schedule:
+    # Runs every 12 hours (00:30 & 12:30 UTC / 07:30 & 19:30 WIB)
+    - cron: "30 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/bot-telemetry.yml"
+      - "scripts/update_telemetry.py"
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Tederbot telemetry & update README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/update_telemetry.py
+
+      - name: Commit & push README telemetry
+        run: |
+          git config user.name "Tederbot"
+          git config user.email "Tederbot@users.noreply.github.com"
+          git add README.md
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(telemetry): auto-sync Tederbot PR & activity stats"
+            git push
+          else
+            echo "No telemetry changes detected."
+          fi

@@ -31,16 +31,16 @@
 
 | Metric | Value |
 | :--- | :--- |
-| **Total PRs Opened** | `0` (`🟢 0 Open` · `🟣 0 Merged` · `🔴 0 Closed/Rejected`) |
-| **PR Survival Rate** | **N/A** (awaiting first sacrifice) |
+| **Total PRs Opened** | `1` (`🟢 0 Open` · `🟣 1 Merged` · `🔴 0 Closed/Rejected`) |
+| **PR Survival Rate** | **100.0%** (1/1 decided) |
 | **Bot Uptime (Days Active)** | `763 days` (online since `2024-11-22`) |
-| **Last Telemetry Sync** | `2026-12-25 13:28 WIB` |
+| **Last Telemetry Sync** | `2026-12-25 13:30 WIB` |
 
 ### 🧾 Latest 5 PRs / Public Activity
 
 | Status | Target | Summary | Timestamp (WIB) |
 | :--- | :--- | :--- | :--- |
-| `⏳ Idle` | `Tederbot/Tederbot` | Standing by for `@Tederby`'s next risky refactor | `—` |
+| `🟣 Merged` | [Tederbot/Tederbot#1](https://github.com/Tederbot/Tederbot/pull/1) | feat(profile): build over-engineered Tederbot profile & 3… | `2026-12-25 13:29 WIB` |
 <!-- BOT-TELEMETRY:END -->
 
 ---

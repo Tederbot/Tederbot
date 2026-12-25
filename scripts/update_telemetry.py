@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch public GitHub telemetry for Tederbot and update README.md in place."""
+"""Fetch public GitHub telemetry for Tederbot, generate SVG cards, and update README.md."""
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -17,7 +18,7 @@ API_BASE = "https://api.github.com"
 WIB = timezone(timedelta(hours=7))
 START_MARKER = "<!-- BOT-TELEMETRY:START -->"
 END_MARKER = "<!-- BOT-TELEMETRY:END -->"
-USER_AGENT = "Tederbot-Telemetry-Sync/1.0 (+https://github.com/Tederbot/Tederbot)"
+USER_AGENT = "Tederbot-Telemetry-Sync/2.0 (+https://github.com/Tederbot/Tederbot)"
 
 
 def github_get(path: str, token: str | None) -> dict | list:
@@ -51,7 +52,7 @@ def escape_md(text: str) -> str:
     return " ".join(text.replace("|", "\\|").splitlines()).strip()
 
 
-def truncate(text: str, max_len: int = 58) -> str:
+def truncate(text: str, max_len: int = 62) -> str:
     text = escape_md(text)
     return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
 
@@ -81,7 +82,7 @@ def fetch_all_prs(username: str, token: str | None) -> tuple[int, list[dict]]:
 
 
 def format_event_row(event: dict) -> str:
-    """Format a public GitHub event into a telemetry table row."""
+    """Format a public GitHub event into a compact Markdown table row."""
     etype = event.get("type", "Event").replace("Event", "")
     repo = event.get("repo", {}).get("name", "unknown/repo")
     created_wib = parse_iso_wib(event["created_at"]).strftime("%Y-%m-%d %H:%M WIB")
@@ -98,6 +99,11 @@ def format_event_row(event: dict) -> str:
         detail = f"Created {ref_type} `{ref}`"
     elif etype == "Fork":
         detail = "Forked repository"
+    elif etype == "Watch":
+        detail = "Starred repository"
+    elif etype == "Member":
+        action = payload.get("action", "updated")
+        detail = f"Collaborator {action}"
     elif etype == "Issues":
         action = payload.get("action", "updated")
         num = payload.get("issue", {}).get("number", "")
@@ -108,11 +114,217 @@ def format_event_row(event: dict) -> str:
         detail = f"PR #{num} {action}"
 
     repo_link = f"[{repo}](https://github.com/{repo})"
-    return f"| `⚡ {etype}` | {repo_link} | {truncate(detail)} | `{created_wib}` |"
+    return f"| `{etype}` | {repo_link} | {truncate(detail)} | `{created_wib}` |"
 
 
-def build_telemetry_markdown(username: str, token: str | None) -> str:
-    """Query GitHub API and build the Markdown block for README.md."""
+def render_banner_svg(theme: str, created_label: str) -> str:
+    """Render a crisp, dark/light-aware header banner SVG."""
+    if theme == "dark":
+        bg = "#0d1117"
+        card_grad_end = "#121821"
+        border = "#21262d"
+        dot = "#21262d"
+        fg = "#f0f6fc"
+        muted = "#8b949e"
+        subtle = "#6e7681"
+        accent = "#3fb950"
+        accent_soft = "#162b1f"
+        accent_border = "#238636"
+        pill_bg = "#161b22"
+        pill_border = "#30363d"
+        pill_fg = "#c9d1d9"
+        icon_bg = "#161b22"
+    else:
+        bg = "#ffffff"
+        card_grad_end = "#f6f8fa"
+        border = "#d0d7de"
+        dot = "#e5e9ef"
+        fg = "#1f2328"
+        muted = "#59636e"
+        subtle = "#656d76"
+        accent = "#1a7f37"
+        accent_soft = "#dafbe1"
+        accent_border = "#4ac26b"
+        pill_bg = "#f6f8fa"
+        pill_border = "#d0d7de"
+        pill_fg = "#24292f"
+        icon_bg = "#f6f8fa"
+
+    created_esc = html.escape(created_label)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" fill="none" role="img" aria-label="Tederbot — Automated coding and PR bot for @Tederby">
+  <defs>
+    <linearGradient id="bg-{theme}" x1="0" y1="0" x2="900" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{bg}"/>
+      <stop offset="100%" stop-color="{card_grad_end}"/>
+    </linearGradient>
+    <pattern id="dots-{theme}" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="{dot}"/>
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="199" rx="14" fill="url(#bg-{theme})" stroke="{border}"/>
+  <rect x="1" y="1" width="898" height="198" rx="13.5" fill="url(#dots-{theme})" opacity="0.75"/>
+
+  <!-- Left geometric bot mark -->
+  <g transform="translate(36, 48)">
+    <rect x="0" y="0" width="64" height="64" rx="14" fill="{icon_bg}" stroke="{pill_border}" stroke-width="1.2"/>
+    <rect x="15" y="20" width="34" height="26" rx="7" stroke="{fg}" stroke-width="2.2" fill="none"/>
+    <line x1="32" y1="12" x2="32" y2="20" stroke="{fg}" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="10" r="2.5" fill="{accent}"/>
+    <circle cx="25" cy="33" r="2.8" fill="{accent}"/>
+    <circle cx="39" cy="33" r="2.8" fill="{accent}"/>
+    <line x1="10" y1="33" x2="15" y2="33" stroke="{muted}" stroke-width="2" stroke-linecap="round"/>
+    <line x1="49" y1="33" x2="54" y2="33" stroke="{muted}" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title + native-style bot pill -->
+  <g transform="translate(120, 48)">
+    <text x="0" y="31" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8">Tederbot</text>
+    <g transform="translate(154, 9)">
+      <rect x="0" y="0" width="44" height="24" rx="12" fill="{accent_soft}" stroke="{accent_border}" stroke-width="1"/>
+      <text x="22" y="16" text-anchor="middle" fill="{accent}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600">bot</text>
+    </g>
+    <text x="0" y="60" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Automated coding, maintenance, and PR bot for @Tederby</text>
+  </g>
+
+  <!-- Bottom metadata pills -->
+  <g transform="translate(36, 144)">
+    <rect x="0" y="0" width="186" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
+    <circle cx="14" cy="14" r="3.5" fill="{accent}"/>
+    <text x="26" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">maintainer: @Tederby</text>
+
+    <rect x="198" y="0" width="194" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
+    <text x="212" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">flow: fork → branch → pr</text>
+
+    <rect x="404" y="0" width="160" height="28" rx="7" fill="{pill_bg}" stroke="{pill_border}"/>
+    <text x="418" y="18" fill="{pill_fg}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">since: {created_esc}</text>
+
+    <text x="828" y="18" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">github.com/Tederbot</text>
+  </g>
+</svg>
+"""
+
+
+def render_telemetry_svg(
+    theme: str,
+    total_prs: int,
+    open_prs: int,
+    merged_prs: int,
+    rejected_prs: int,
+    merge_pct: float | None,
+    decided_prs: int,
+    public_repos: int,
+    days_active: int,
+    created_date: str,
+    last_sync: str,
+) -> str:
+    """Render a clean 4-tile bento telemetry card SVG (dark or light)."""
+    if theme == "dark":
+        bg = "#0d1117"
+        tile_bg = "#161b22"
+        border = "#21262d"
+        tile_border = "#30363d"
+        fg = "#f0f6fc"
+        muted = "#8b949e"
+        subtle = "#6e7681"
+        accent = "#3fb950"
+        purple = "#a371f7"
+        blue = "#58a6ff"
+        bar_bg = "#21262d"
+    else:
+        bg = "#ffffff"
+        tile_bg = "#f6f8fa"
+        border = "#d0d7de"
+        tile_border = "#d8dee4"
+        fg = "#1f2328"
+        muted = "#59636e"
+        subtle = "#656d76"
+        accent = "#1a7f37"
+        purple = "#8250df"
+        blue = "#0969da"
+        bar_bg = "#e5e9ef"
+
+    if merge_pct is not None:
+        merge_val = f"{merge_pct:.0f}%" if merge_pct.is_integer() else f"{merge_pct:.1f}%"
+        merge_sub = f"{merged_prs} of {decided_prs} decided"
+        bar_width = max(4, int(round(164 * (merge_pct / 100.0))))
+    elif open_prs > 0:
+        merge_val = "—"
+        merge_sub = f"{open_prs} open · 0 decided"
+        bar_width = 0
+    else:
+        merge_val = "—"
+        merge_sub = "no PRs decided yet"
+        bar_width = 0
+
+    pr_sub = f"{merged_prs} merged · {open_prs} open"
+    if rejected_prs > 0:
+        pr_sub += f" · {rejected_prs} closed"
+
+    sync_esc = html.escape(last_sync)
+    created_esc = html.escape(created_date)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="196" viewBox="0 0 900 196" fill="none" role="img" aria-label="Tederbot live telemetry summary">
+  <rect x="0.5" y="0.5" width="899" height="195" rx="14" fill="{bg}" stroke="{border}"/>
+
+  <!-- Tile 1: Pull Requests -->
+  <g transform="translate(24, 24)">
+    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
+    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">PULL REQUESTS</text>
+    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{total_prs}</text>
+    <circle cx="20" cy="89" r="3.5" fill="{purple}"/>
+    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(pr_sub)}</text>
+  </g>
+
+  <!-- Tile 2: Merge Rate -->
+  <g transform="translate(238, 24)">
+    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
+    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">MERGE RATE</text>
+    <text x="16" y="64" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{html.escape(merge_val)}</text>
+    <rect x="16" y="74" width="164" height="5" rx="2.5" fill="{bar_bg}"/>
+    <rect x="16" y="74" width="{bar_width}" height="5" rx="2.5" fill="{accent}"/>
+    <text x="16" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">{html.escape(merge_sub)}</text>
+  </g>
+
+  <!-- Tile 3: Public Repos -->
+  <g transform="translate(452, 24)">
+    <rect x="0" y="0" width="198" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
+    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">PUBLIC REPOS</text>
+    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{public_repos}</text>
+    <circle cx="20" cy="89" r="3.5" fill="{blue}"/>
+    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">fork &amp; PR workspaces</text>
+  </g>
+
+  <!-- Tile 4: Active Age -->
+  <g transform="translate(666, 24)">
+    <rect x="0" y="0" width="210" height="110" rx="10" fill="{tile_bg}" stroke="{tile_border}"/>
+    <text x="16" y="26" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ACTIVE AGE</text>
+    <text x="16" y="66" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700">{days_active}d</text>
+    <circle cx="20" cy="89" r="3.5" fill="{accent}"/>
+    <text x="30" y="93" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">online since {created_esc}</text>
+  </g>
+
+  <!-- Footer bar -->
+  <line x1="24" y1="154" x2="876" y2="154" stroke="{border}"/>
+  <circle cx="32" cy="174" r="3.5" fill="{accent}"/>
+  <text x="44" y="178" fill="{muted}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">Last synced {sync_esc}</text>
+  <text x="876" y="178" text-anchor="end" fill="{subtle}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">3 scheduled workflows · auto-generated SVG</text>
+</svg>
+"""
+
+
+def write_if_changed(path: Path, content: str) -> bool:
+    """Write text to path only if content changed."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_text(encoding="utf-8") == content:
+        return False
+    path.write_text(content, encoding="utf-8")
+    return True
+
+
+def sync_telemetry(username: str, token: str | None, repo_root: Path) -> bool:
+    """Query GitHub API, write SVG cards, and update README.md telemetry table."""
     now_wib = datetime.now(WIB)
     user = github_get(f"/users/{username}", token)
     if not isinstance(user, dict):
@@ -120,6 +332,7 @@ def build_telemetry_markdown(username: str, token: str | None) -> str:
 
     created_at = parse_iso_wib(user["created_at"])
     days_active = max(0, (now_wib.date() - created_at.date()).days)
+    public_repos = int(user.get("public_repos", 0))
 
     total_prs, pr_items = fetch_all_prs(username, token)
 
@@ -138,23 +351,18 @@ def build_telemetry_markdown(username: str, token: str | None) -> str:
             rejected_prs += 1
 
     decided_prs = merged_prs + rejected_prs
-    if decided_prs > 0:
-        survival_rate = f"**{(merged_prs / decided_prs) * 100:.1f}%** ({merged_prs}/{decided_prs} decided)"
-    elif open_prs > 0:
-        survival_rate = f"**Pending** ({open_prs} open, 0 decided)"
-    else:
-        survival_rate = "**N/A** (awaiting first sacrifice)"
+    merge_pct = (merged_prs / decided_prs) * 100.0 if decided_prs > 0 else None
 
     recent_rows: list[str] = []
     for item in pr_items[:5]:
         state = item.get("state")
         merged_at = item.get("pull_request", {}).get("merged_at")
         if state == "open":
-            status = "`🟢 Open`"
+            status = "`Open`"
         elif merged_at:
-            status = "`🟣 Merged`"
+            status = "`Merged`"
         else:
-            status = "`🔴 Closed`"
+            status = "`Closed`"
 
         repo_name = item.get("repository_url", "").split("/repos/")[-1]
         number = item.get("number", "?")
@@ -176,34 +384,41 @@ def build_telemetry_markdown(username: str, token: str | None) -> str:
                 recent_rows.append(format_event_row(ev))
 
     if not recent_rows:
-        recent_rows.append(
-            "| `⏳ Idle` | `Tederbot/Tederbot` | Standing by for `@Tederby`'s next risky refactor | `—` |"
-        )
+        recent_rows.append("| `Idle` | `Tederbot/Tederbot` | No recent public events | `—` |")
 
     last_sync = now_wib.strftime("%Y-%m-%d %H:%M WIB")
     created_date = created_at.strftime("%Y-%m-%d")
+    created_label = created_at.strftime("%b %Y")
 
-    lines = [
-        "### 📊 Live PR & Survival Telemetry",
-        "",
-        "| Metric | Value |",
-        "| :--- | :--- |",
-        f"| **Total PRs Opened** | `{total_prs}` (`🟢 {open_prs} Open` · `🟣 {merged_prs} Merged` · `🔴 {rejected_prs} Closed/Rejected`) |",
-        f"| **PR Survival Rate** | {survival_rate} |",
-        f"| **Bot Uptime (Days Active)** | `{days_active} days` (online since `{created_date}`) |",
-        f"| **Last Telemetry Sync** | `{last_sync}` |",
-        "",
-        "### 🧾 Latest 5 PRs / Public Activity",
-        "",
-        "| Status | Target | Summary | Timestamp (WIB) |",
-        "| :--- | :--- | :--- | :--- |",
-        *recent_rows,
-    ]
-    return "\n".join(lines)
+    assets_dir = repo_root / "assets"
+    changed = False
+    for theme in ("dark", "light"):
+        banner_svg = render_banner_svg(theme, created_label)
+        telemetry_svg = render_telemetry_svg(
+            theme=theme,
+            total_prs=total_prs,
+            open_prs=open_prs,
+            merged_prs=merged_prs,
+            rejected_prs=rejected_prs,
+            merge_pct=merge_pct,
+            decided_prs=decided_prs,
+            public_repos=public_repos,
+            days_active=days_active,
+            created_date=created_date,
+            last_sync=last_sync,
+        )
+        changed |= write_if_changed(assets_dir / f"banner-{theme}.svg", banner_svg)
+        changed |= write_if_changed(assets_dir / f"telemetry-{theme}.svg", telemetry_svg)
 
+    telemetry_md = "\n".join(
+        [
+            "| Type | Target | Summary | Time (WIB) |",
+            "| :--- | :--- | :--- | :--- |",
+            *recent_rows,
+        ]
+    )
 
-def update_readme(readme_path: Path, telemetry_md: str) -> bool:
-    """Replace content between START_MARKER and END_MARKER in README.md."""
+    readme_path = repo_root / "README.md"
     content = readme_path.read_text(encoding="utf-8")
     pattern = re.compile(
         rf"({re.escape(START_MARKER)})(.*?)({re.escape(END_MARKER)})",
@@ -216,23 +431,20 @@ def update_readme(readme_path: Path, telemetry_md: str) -> bool:
 
     replacement = f"{START_MARKER}\n{telemetry_md}\n{END_MARKER}"
     updated = pattern.sub(lambda _: replacement, content, count=1)
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
+        changed = True
 
-    if updated == content:
-        return False
-
-    readme_path.write_text(updated, encoding="utf-8")
-    return True
+    return changed
 
 
 def main() -> int:
     username = os.environ.get("BOT_USERNAME", "Tederbot").strip() or "Tederbot"
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     repo_root = Path(__file__).resolve().parent.parent
-    readme_path = repo_root / "README.md"
 
-    telemetry_md = build_telemetry_markdown(username, token)
-    changed = update_readme(readme_path, telemetry_md)
-    print(f"Telemetry synced for @{username} (README updated: {changed})")
+    changed = sync_telemetry(username, token, repo_root)
+    print(f"Telemetry synced for @{username} (changes written: {changed})")
     return 0
 
 

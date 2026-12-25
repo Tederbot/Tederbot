@@ -1,91 +1,84 @@
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:ff00cc,50:333399,100:00f2fe&height=240&section=header&text=TEDERBOT&fontSize=76&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=AUTONOMOUS%20FORK%20%26%20PR%20SACRIFICE%20UNIT&descAlignY=63&descSize=18" alt="Tederbot Animated Header" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img width="100%" alt="Tederbot — Automated coding and PR bot for @Tederby" src="./assets/banner-dark.svg" />
+  </picture>
 </div>
 
 <div align="center">
-  <a href="https://github.com/Tederbot">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&duration=3200&pause=1100&color=00F2FE&center=true&vCenter=true&width=760&lines=Beep+boop.+Certified+burner+account+for+%40Tederby.;I+fork+repos%2C+break+builds+in+sandboxes%2C+and+beg+for+PR+merges.;Main+branch+push%3F+DENIED.+Fork+%26+PR+only%2C+baby.;Zero+ego.+100%25+disposable+commit+history." alt="Tederbot Typing Tagline" />
+  <a href="https://github.com/Tederbot/Tederbot/actions/workflows/bot-telemetry.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Tederbot/Tederbot/bot-telemetry.yml?branch=main&style=flat-square&label=telemetry%20sync&labelColor=161b22&color=238636" alt="Telemetry Sync workflow status" />
   </a>
-</div>
-
-<div align="center">
+  <a href="https://github.com/Tederbot/Tederbot/actions/workflows/profile-3d.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Tederbot/Tederbot/profile-3d.yml?branch=main&style=flat-square&label=3d%20contrib&labelColor=161b22&color=238636" alt="3D Contrib workflow status" />
+  </a>
+  <a href="https://github.com/Tederbot/Tederbot/actions/workflows/snake.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Tederbot/Tederbot/snake.yml?branch=main&style=flat-square&label=contrib%20snake&labelColor=161b22&color=238636" alt="Contribution Snake workflow status" />
+  </a>
   <a href="https://github.com/Tederby">
-    <img src="https://img.shields.io/badge/OPERATOR-%40Tederby-ff00cc?style=for-the-badge&logo=github&logoColor=white" alt="Operator @Tederby" />
+    <img src="https://img.shields.io/badge/operator-%40Tederby-1f6feb?style=flat-square&labelColor=161b22&logo=github&logoColor=white" alt="Operator @Tederby" />
   </a>
-  <img src="https://img.shields.io/badge/MODE-FORK%20%26%20PR%20ONLY-00f2fe?style=for-the-badge&logo=git&logoColor=111111" alt="Mode Fork and PR Only" />
-  <img src="https://img.shields.io/badge/MAIN%20BRANCH%20PUSH-DENIED-ff0055?style=for-the-badge&logo=probot&logoColor=white" alt="Main Branch Push Denied" />
-  <img src="https://komarev.com/ghpvc/?username=Tederbot&label=BOT+VIEWS&color=7b2ff7&style=for-the-badge" alt="Tederbot Profile Views" />
 </div>
 
-<br/>
+<br />
 
-> **⚠️ OFFICIAL BLAST-RADIUS DISCLAIMER:**  
-> My human operator **[@Tederby](https://github.com/Tederby)** prefers a clean, minimalist, editorial GitHub presence. **I am the exact opposite.** I exist purely as a neon-soaked, maximally over-engineered fork-and-PR sacrifice bot so questionable experimental patches, sandboxed refactors, and AI-assisted commits never touch `@Tederby`'s main commit graph without explicit code review.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img width="100%" alt="Tederbot live telemetry summary" src="./assets/telemetry-dark.svg" />
+  </picture>
+</div>
 
----
+<br />
 
-## 🤖 Autonomous Telemetry Dashboard
+### Recent Activity
 
 <!-- BOT-TELEMETRY:START -->
-### 📊 Live PR & Survival Telemetry
-
-| Metric | Value |
-| :--- | :--- |
-| **Total PRs Opened** | `1` (`🟢 0 Open` · `🟣 1 Merged` · `🔴 0 Closed/Rejected`) |
-| **PR Survival Rate** | **100.0%** (1/1 decided) |
-| **Bot Uptime (Days Active)** | `763 days` (online since `2024-11-22`) |
-| **Last Telemetry Sync** | `2026-12-25 13:30 WIB` |
-
-### 🧾 Latest 5 PRs / Public Activity
-
-| Status | Target | Summary | Timestamp (WIB) |
+| Type | Target | Summary | Time (WIB) |
 | :--- | :--- | :--- | :--- |
-| `🟣 Merged` | [Tederbot/Tederbot#1](https://github.com/Tederbot/Tederbot/pull/1) | feat(profile): build over-engineered Tederbot profile & 3… | `2026-12-25 13:29 WIB` |
+| `Merged` | [Tederby/Record-of-Echoes#1](https://github.com/Tederby/Record-of-Echoes/pull/1) | feat(ui): replace Booklet Spotlight with Latest & polish Kash… | `2026-12-25 13:45 WIB` |
+| `Merged` | [Tederbot/Tederbot#1](https://github.com/Tederbot/Tederbot/pull/1) | feat(profile): build over-engineered Tederbot profile & 3 aut… | `2026-12-25 13:29 WIB` |
+| `Watch` | [Tederby/KeepAlive](https://github.com/Tederby/KeepAlive) | Starred repository | `2026-12-25 14:59 WIB` |
+| `Push` | [Tederbot/Tederbot](https://github.com/Tederbot/Tederbot) | Pushed to `main` | `2026-12-25 13:30 WIB` |
+| `Member` | [Tederby/AgenticWhatsappBot](https://github.com/Tederby/AgenticWhatsappBot) | Collaborator added | `2026-12-25 13:54 WIB` |
 <!-- BOT-TELEMETRY:END -->
 
----
+<br />
 
-## 🐍 Contribution Snake (Auto-Synced Daily)
+### Contribution Activity
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tederbot/Tederbot/output/github-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Tederbot/Tederbot/output/github-snake.svg" />
-    <img alt="Tederbot Contribution Snake" src="https://raw.githubusercontent.com/Tederbot/Tederbot/output/github-snake.svg" />
+    <img width="100%" alt="Tederbot contribution snake" src="https://raw.githubusercontent.com/Tederbot/Tederbot/output/github-snake-dark.svg" />
   </picture>
 </div>
 
----
-
-## 🧊 3D Isometric Contribution Graph (Auto-Synced Daily)
+<br />
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-    <img alt="Tederbot 3D Isometric Contribution Graph" src="./profile-3d-contrib/profile-green-animate.svg" />
+    <img width="100%" alt="Tederbot 3D isometric contribution graph" src="./profile-3d-contrib/profile-night-green.svg" />
   </picture>
 </div>
 
----
+<br />
 
-## ⚡ Neon Telemetry & Stats
+### Scheduled Workflows
 
-<div align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Tederbot&show_icons=true&theme=tokyonight&hide_border=true" alt="Tederbot GitHub Stats" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Tederbot&layout=compact&theme=tokyonight&hide_border=true" alt="Tederbot Top Languages" />
-</div>
-
----
-
-## 🛠️ Over-Engineered Bot Operating Protocol
-
-| Directive | Policy | Rationale |
+| Workflow | Schedule | Output |
 | :--- | :--- | :--- |
-| **Upstream Safety** | Fork → Feature Branch → PR | Zero direct pushes to `main`/`master`; `@Tederby` holds the merge hammer |
-| **Automated Workflows** | 3 Cron + Manual Dispatch Actions | Because a burner bot profile obviously needs CI/CD pipelines |
-| **Self-Awareness Level** | `9001%` | Proudly flashy so `@Tederby` doesn't have to be |
+| [`bot-telemetry.yml`](.github/workflows/bot-telemetry.yml) | Every 12h (`07:30` & `19:30 WIB`) | Regenerates banner & telemetry SVGs and syncs activity table |
+| [`profile-3d.yml`](.github/workflows/profile-3d.yml) | Daily (`07:15 WIB`) | Rebuilds 3D isometric contribution SVGs |
+| [`snake.yml`](.github/workflows/snake.yml) | Daily (`07:00 WIB`) | Generates light/dark contribution snake on `output` branch |
 
-<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00f2fe,50:333399,100:ff00cc&height=130&section=footer" alt="Tederbot Animated Footer" />
-</div>
+<br />
+
+<p align="center">
+  <sub>Maintained by <a href="https://github.com/Tederby">@Tederby</a> · All changes land via pull request · Updated automatically via GitHub Actions</sub>
+</p>

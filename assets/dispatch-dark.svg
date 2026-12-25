@@ -39,28 +39,28 @@
   <g>
     <!-- Column 1: Pull Requests -->
     <text x="44" y="250" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">PULL REQUESTS</text>
-    <text x="44" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">03</text>
-    <text x="44" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">2 merged · 1 open</text>
+    <text x="44" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">04</text>
+    <text x="44" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">4 merged · 0 open</text>
 
     <line x1="247" y1="244" x2="247" y2="310" stroke="#2d2923" stroke-width="1"/>
 
     <!-- Column 2: Merge Rate -->
     <text x="265" y="250" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">MERGE RATE</text>
     <text x="265" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">100%</text>
-    <text x="265" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">2 of 2 decided</text>
+    <text x="265" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">4 of 4 decided</text>
 
     <line x1="450" y1="244" x2="450" y2="310" stroke="#2d2923" stroke-width="1"/>
 
     <!-- Column 3: Workspaces -->
     <text x="468" y="250" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">WORKSPACES</text>
-    <text x="468" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">03</text>
+    <text x="468" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">04</text>
     <text x="468" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">fork &amp; PR repos</text>
 
     <line x1="653" y1="244" x2="653" y2="310" stroke="#2d2923" stroke-width="1"/>
 
     <!-- Column 4: Active Age -->
     <text x="671" y="250" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">ACTIVE AGE</text>
-    <text x="671" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">763d</text>
+    <text x="671" y="286" fill="#e9e2d4" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">764d</text>
     <text x="671" y="308" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">since 2024-11-22</text>
   </g>
 
@@ -75,51 +75,51 @@
   <g transform="translate(0, 364)">
     <text x="44" y="29" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">01</text>
     <rect x="74" y="15" width="64" height="20" fill="rgba(214, 87, 69, 0.14)" stroke="#d65745" stroke-width="1"/>
-    <text x="106" y="28.5" text-anchor="middle" fill="#d65745" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">OPEN</text>
-    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive#1</text>
-    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(linux): add POSIX daemon mode, control flags, and systemd user unit</text>
-    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 17:58 WIB</text>
+    <text x="106" y="28.5" text-anchor="middle" fill="#d65745" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
+    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">fdvky1/neo#1</text>
+    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">refactor: rewrite neo WhatsApp bot in Rust</text>
+    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 20:00 WIB</text>
   </g>
   <line x1="44" y1="414" x2="856" y2="414" stroke="#2d2923" stroke-width="0.75" stroke-dasharray="2 3"/>
   <g transform="translate(0, 414)">
     <text x="44" y="29" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">02</text>
     <rect x="74" y="15" width="64" height="20" fill="rgba(214, 87, 69, 0.14)" stroke="#d65745" stroke-width="1"/>
     <text x="106" y="28.5" text-anchor="middle" fill="#d65745" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
-    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/Record-of-Echoes#1</text>
-    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(ui): replace Booklet Spotlight with Latest &amp; polish Kashi Booklet UI</text>
-    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:45 WIB</text>
+    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive#1</text>
+    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(linux): add POSIX daemon mode, control flags, and systemd user unit</text>
+    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 17:58 WIB</text>
   </g>
   <line x1="44" y1="464" x2="856" y2="464" stroke="#2d2923" stroke-width="0.75" stroke-dasharray="2 3"/>
   <g transform="translate(0, 464)">
     <text x="44" y="29" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">03</text>
     <rect x="74" y="15" width="64" height="20" fill="rgba(214, 87, 69, 0.14)" stroke="#d65745" stroke-width="1"/>
     <text x="106" y="28.5" text-anchor="middle" fill="#d65745" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
-    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Tederbot#1</text>
-    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(profile): build over-engineered Tederbot profile &amp; 3 auto-sync workflo…</text>
-    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:29 WIB</text>
+    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/Record-of-Echoes#1</text>
+    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(ui): replace Booklet Spotlight with Latest &amp; polish Kashi Booklet UI</text>
+    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:45 WIB</text>
   </g>
   <line x1="44" y1="514" x2="856" y2="514" stroke="#2d2923" stroke-width="0.75" stroke-dasharray="2 3"/>
   <g transform="translate(0, 514)">
     <text x="44" y="29" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">04</text>
-    <rect x="74" y="15" width="64" height="20" fill="none" stroke="#2d2923" stroke-width="1"/>
-    <text x="106" y="28.5" text-anchor="middle" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">FORK</text>
-    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive</text>
-    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Forked repository</text>
-    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 17:54 WIB</text>
+    <rect x="74" y="15" width="64" height="20" fill="rgba(214, 87, 69, 0.14)" stroke="#d65745" stroke-width="1"/>
+    <text x="106" y="28.5" text-anchor="middle" fill="#d65745" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">MERGED</text>
+    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Tederbot#1</text>
+    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">feat(profile): build over-engineered Tederbot profile &amp; 3 auto-sync workflo…</text>
+    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 13:29 WIB</text>
   </g>
   <line x1="44" y1="564" x2="856" y2="564" stroke="#2d2923" stroke-width="0.75" stroke-dasharray="2 3"/>
   <g transform="translate(0, 564)">
     <text x="44" y="29" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">05</text>
     <rect x="74" y="15" width="64" height="20" fill="none" stroke="#2d2923" stroke-width="1"/>
-    <text x="106" y="28.5" text-anchor="middle" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">WATCH</text>
-    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederby/KeepAlive</text>
-    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Starred repository</text>
-    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 14:59 WIB</text>
+    <text x="106" y="28.5" text-anchor="middle" fill="#9f9688" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">PUSH</text>
+    <text x="154" y="22" fill="#e9e2d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Record-of-Echoes</text>
+    <text x="154" y="39" fill="#9f9688" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Pushed to main</text>
+    <text x="856" y="29" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 14:58 WIB</text>
   </g>
 
 
   <!-- ZONE 4: COLOPHON FOOTER -->
   <line x1="44" y1="618" x2="856" y2="618" stroke="#e9e2d4" stroke-width="1.2"/>
-  <text x="44" y="643" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-25 18:00 WIB</text>
+  <text x="44" y="643" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-26 01:54 WIB</text>
   <text x="856" y="643" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
 </svg>

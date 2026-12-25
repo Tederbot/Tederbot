@@ -23,6 +23,7 @@
     Maintained by <a href="https://github.com/Tederby">@Tederby</a> ·
     All changes land via pull request ·
     <a href="https://github.com/Tederbot/Tederbot/actions/workflows/bot-telemetry.yml">Telemetry Sync</a> ·
+    <a href="https://x.com/ec7vhub89321/status/2103071981898002866">Profile Pic Source</a> ·
     <a href="https://github.com/Tederbot/Tederbot/actions/workflows/profile-3d.yml">3D Contrib</a>
   </sub>
 </p>

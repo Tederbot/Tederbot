@@ -112,14 +112,14 @@
     <text x="44" y="29" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">05</text>
     <rect x="74" y="15" width="64" height="20" fill="none" stroke="#d5ccb9" stroke-width="1"/>
     <text x="106" y="28.5" text-anchor="middle" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">PUSH</text>
-    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">Tederbot/Record-of-Echoes</text>
-    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Pushed to main</text>
-    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 14:58 WIB</text>
+    <text x="154" y="22" fill="#191714" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">fdvky1/neo</text>
+    <text x="154" y="39" fill="#5c554b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Pushed to rust</text>
+    <text x="856" y="29" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6">DEC 25 · 21:16 WIB</text>
   </g>
 
 
   <!-- ZONE 4: COLOPHON FOOTER -->
   <line x1="44" y1="618" x2="856" y2="618" stroke="#191714" stroke-width="1.2"/>
-  <text x="44" y="643" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-26 01:54 WIB</text>
+  <text x="44" y="643" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-26 13:24 WIB</text>
   <text x="856" y="643" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
 </svg>

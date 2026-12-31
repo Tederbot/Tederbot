@@ -120,6 +120,6 @@
 
   <!-- ZONE 4: COLOPHON FOOTER -->
   <line x1="44" y1="618" x2="856" y2="618" stroke="#e9e2d4" stroke-width="1.2"/>
-  <text x="44" y="643" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-31 02:49 WIB</text>
+  <text x="44" y="643" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2026-12-31 14:00 WIB</text>
   <text x="856" y="643" text-anchor="end" fill="#736b60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
 </svg>

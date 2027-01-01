@@ -60,7 +60,7 @@
 
     <!-- Column 4: Active Age -->
     <text x="671" y="250" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.4">ACTIVE AGE</text>
-    <text x="671" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">770d</text>
+    <text x="671" y="286" fill="#191714" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif" font-size="30" font-weight="400">771d</text>
     <text x="671" y="308" fill="#5c554b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">since 2024-11-22</text>
   </g>
 
@@ -120,6 +120,6 @@
 
   <!-- ZONE 4: COLOPHON FOOTER -->
   <line x1="44" y1="618" x2="856" y2="618" stroke="#191714" stroke-width="1.2"/>
-  <text x="44" y="643" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2027-01-01 14:25 WIB</text>
+  <text x="44" y="643" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.0">FLOW: FORK → BRANCH → PR   ·   SINCE NOV 2024   ·   SYNCED 2027-01-02 03:14 WIB</text>
   <text x="856" y="643" text-anchor="end" fill="#847b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ARCHIVAL DISPATCH EDITION</text>
 </svg>
